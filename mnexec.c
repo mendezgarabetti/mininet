@@ -82,9 +82,11 @@ void cgroup(char *gname)
     snprintf(path, PATH_MAX, "/sys/fs/cgroup/%s/cgroup.procs", gname);
     f = fopen(path, "w");
     if (f) {
-        count++;
-        fprintf(f, "%d\n", pid);
-        fclose(f);
+        /* The kernel may reject the pid: check both write and flush */
+        int written = fprintf(f, "%d\n", pid) > 0;
+        if (fclose(f) == 0 && written) {
+            count++;
+        }
     }
     /* Try cgroup v1 hierarchies */
     for (gptr = groups; *gptr; gptr++) {

@@ -556,8 +556,7 @@ def mountCgroups( cgcontrol='cpu cpuacct cpuset' ):
     # Check for cgroup v2 unified hierarchy first
     cg2_controllers = '/sys/fs/cgroup/cgroup.controllers'
     cg2_subtree = '/sys/fs/cgroup/cgroup.subtree_control'
-    if os.path.exists( cg2_controllers ) and not os.path.exists(
-            '/sys/fs/cgroup/cpu' ):
+    if os.path.exists( cg2_controllers ):
         try:
             with open( cg2_subtree, 'w' ) as f:
                 f.write( '+cpu +cpuset\n' )

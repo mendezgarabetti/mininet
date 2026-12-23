@@ -753,6 +753,25 @@ class CPULimitedHost( Host ):
         cmd = 'cgget -n -r %s /%s' % ( pname, self.name )
         return quietRun( cmd )[len(pname)+1:].strip()
 
+    @staticmethod
+    def _cgroupKill( cgpath ):
+        "Kill all processes in a cgroups v2 group"
+        killfile = cgpath + '/cgroup.kill'
+        try:
+            # cgroup.kill needs Linux >= 5.14
+            if os.path.exists( killfile ):
+                with open( killfile, 'w' ) as f:
+                    f.write( '1\n' )
+                return
+            with open( cgpath + '/cgroup.procs' ) as f:
+                pids = [ int( line ) for line in f ]
+            for pid in pids:
+                if pid != os.getpid():
+                    os.kill( pid, signal.SIGKILL )
+        except ( IOError, OSError ):
+            # Process or group already gone
+            pass
+
     def cgroupDel( self ):
         "Clean up our cgroup"
         # info( '*** deleting cgroup', self.cgroup, '\n' )
@@ -766,12 +785,8 @@ class CPULimitedHost( Host ):
             except OSError:
                 # Processes left behind (e.g. a popen()ed server that
                 # ignored SIGTERM) keep the cgroup busy: kill them
-                # (cgroup.kill needs Linux >= 5.14) and let retry() retry
-                try:
-                    with open( cgpath + '/cgroup.kill', 'w' ) as f:
-                        f.write( '1\n' )
-                except OSError:
-                    pass
+                # and let retry() retry
+                self._cgroupKill( cgpath )
                 return False
         _out, _err, exitcode = errRun( 'cgdelete -r ' + self.cgroup )
         # Sometimes cgdelete returns a resource busy error but still
