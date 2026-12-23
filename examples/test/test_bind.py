@@ -5,6 +5,7 @@ Tests for bind.py
 """
 
 import unittest
+from sys import executable
 from mininet.util import pexpect
 
 class testBind( unittest.TestCase ):
@@ -12,7 +13,7 @@ class testBind( unittest.TestCase ):
     prompt = 'mininet>'
 
     def setUp( self ):
-        self.net = pexpect.spawn( 'python3 -m mininet.examples.bind' )
+        self.net = pexpect.spawn( executable + ' -m mininet.examples.bind' )
         self.net.expect( "Private Directories: \[([\w\s,'/]+)\]" )
         self.directories = []
         # parse directories from mn output

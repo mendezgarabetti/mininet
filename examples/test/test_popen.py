@@ -5,13 +5,14 @@ Test for popen.py and popenpoll.py
 """
 
 import unittest
+from sys import executable
 from mininet.util import pexpect
 
 class testPopen( unittest.TestCase ):
 
     def pingTest( self, name ):
         "Verify that there are no dropped packets for each host"
-        p = pexpect.spawn( 'python3 -m %s' % name )
+        p = pexpect.spawn( executable + ' -m %s' % name )
         opts = [ "<(h\d+)>: PING ",
                  "<(h\d+)>: (\d+) packets transmitted, (\d+) received",
                  pexpect.EOF ]

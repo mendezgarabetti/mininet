@@ -6,6 +6,7 @@ validates mininet interfaces against systems interfaces
 '''
 
 import unittest
+from sys import executable
 from mininet.util import pexpect
 
 class testMultiLink( unittest.TestCase ):
@@ -13,7 +14,7 @@ class testMultiLink( unittest.TestCase ):
     prompt = 'mininet>'
 
     def testMultiLink(self):
-        p = pexpect.spawn( 'python3 -m mininet.examples.multilink' )
+        p = pexpect.spawn( executable + ' -m mininet.examples.multilink' )
         p.expect( self.prompt )
         p.sendline( 'intfs' )
         p.expect( 's(\d): lo' )

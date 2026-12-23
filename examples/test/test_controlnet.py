@@ -5,6 +5,7 @@ Test for controlnet.py
 """
 
 import unittest
+from sys import executable
 from mininet.util import pexpect
 
 from sys import stdout
@@ -15,7 +16,7 @@ class testControlNet( unittest.TestCase ):
 
     def testPingall( self ):
         "Simple pingall test that verifies 0% packet drop in data network"
-        p = pexpect.spawn( 'python3 -m mininet.examples.controlnet',
+        p = pexpect.spawn( executable + ' -m mininet.examples.controlnet',
                            logfile=stdout )
         p.expect( self.prompt )
         p.sendline( 'pingall' )
@@ -29,7 +30,7 @@ class testControlNet( unittest.TestCase ):
     def testFailover( self ):
         "Kill controllers and verify that switch, s1, fails over properly"
         count = 1
-        p = pexpect.spawn( 'python3 -m mininet.examples.controlnet',
+        p = pexpect.spawn( executable + ' -m mininet.examples.controlnet',
                            logfile=stdout )
         p.expect( self.prompt )
         lp = pexpect.spawn( 'tail -f /tmp/s1-ofp.log', logfile=stdout )

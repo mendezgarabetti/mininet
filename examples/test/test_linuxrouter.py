@@ -5,6 +5,7 @@ Test for linuxrouter.py
 """
 
 import unittest
+from sys import executable
 from mininet.util import pexpect
 from mininet.util import quietRun
 
@@ -14,7 +15,7 @@ class testLinuxRouter( unittest.TestCase ):
 
     def testPingall( self ):
         "Test connectivity between hosts"
-        p = pexpect.spawn( 'python3 -m mininet.examples.linuxrouter' )
+        p = pexpect.spawn( executable + ' -m mininet.examples.linuxrouter' )
         p.expect( self.prompt )
         p.sendline( 'pingall' )
         p.expect ( '(\d+)% dropped' )
@@ -26,7 +27,7 @@ class testLinuxRouter( unittest.TestCase ):
 
     def testRouterPing( self ):
         "Test connectivity from h1 to router"
-        p = pexpect.spawn( 'python3 -m mininet.examples.linuxrouter' )
+        p = pexpect.spawn( executable + ' -m mininet.examples.linuxrouter' )
         p.expect( self.prompt )
         p.sendline( 'h1 ping -c 1 r0' )
         p.expect ( '(\d+)% packet loss' )
@@ -38,7 +39,7 @@ class testLinuxRouter( unittest.TestCase ):
 
     def testTTL( self ):
         "Verify that the TTL is decremented"
-        p = pexpect.spawn( 'python3 -m mininet.examples.linuxrouter' )
+        p = pexpect.spawn( executable + ' -m mininet.examples.linuxrouter' )
         p.expect( self.prompt )
         p.sendline( 'h1 ping -c 1 h2' )
         p.expect ( 'ttl=(\d+)' )

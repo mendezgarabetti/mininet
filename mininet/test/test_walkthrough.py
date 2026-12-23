@@ -184,7 +184,7 @@ class testWalkthrough( unittest.TestCase ):
         p.sendline( ' h2 wget -O - h1' )
         p.expect( '200 OK' )
         p.expect( self.prompt )
-        p.sendline( 'h1 kill %python' )
+        p.sendline( 'h1 kill %%?%s' % httpserver )
         p.expect( self.prompt )
         p.sendline( 'exit' )
         p.wait()

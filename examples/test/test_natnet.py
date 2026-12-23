@@ -5,6 +5,7 @@ Test for natnet.py
 """
 
 import unittest
+from sys import executable
 from mininet.util import pexpect
 from mininet.util import quietRun
 
@@ -13,7 +14,7 @@ class testNATNet( unittest.TestCase ):
     prompt = 'mininet>'
 
     def setUp( self ):
-        self.net = pexpect.spawn( 'python3 -m mininet.examples.natnet' )
+        self.net = pexpect.spawn( executable + ' -m mininet.examples.natnet' )
         self.net.expect( self.prompt )
 
     def testPublicPing( self ):

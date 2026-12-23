@@ -5,6 +5,7 @@ Test for intfOptions.py
 """
 
 import unittest
+from sys import executable
 from mininet.util import pexpect
 import sys
 
@@ -12,7 +13,7 @@ class testIntfOptions( unittest.TestCase ):
 
     def testIntfOptions( self ):
         "verify that intf.config is correctly limiting traffic"
-        p = pexpect.spawn( 'python3 -m mininet.examples.intfoptions ' )
+        p = pexpect.spawn( executable + ' -m mininet.examples.intfoptions ' )
         tolerance = .25  # plus or minus 25% for cloud CI tests
         opts = [ "Results: \['([\d\.]+) .bits/sec",
                  "Results: \['10M', '([\d\.]+) .bits/sec",

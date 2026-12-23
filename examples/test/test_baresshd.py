@@ -5,6 +5,7 @@ Tests for baresshd.py
 """
 
 import unittest
+from sys import executable
 from mininet.util import pexpect
 from mininet.clean import cleanup, sh
 from sys import stdout
@@ -35,7 +36,7 @@ class testBareSSHD( unittest.TestCase ):
         sh( "ssh-keygen -t rsa -P '' -f /tmp/ssh/test_rsa" )
         sh( 'cat /tmp/ssh/test_rsa.pub >> /tmp/ssh/authorized_keys' )
         # run example with custom sshd args
-        cmd = ( 'python3 -m mininet.examples.baresshd '
+        cmd = ( executable + ' -m mininet.examples.baresshd '
                 '-o AuthorizedKeysFile=/tmp/ssh/authorized_keys '
                 '-o StrictModes=no' )
         p = pexpect.spawn( cmd )

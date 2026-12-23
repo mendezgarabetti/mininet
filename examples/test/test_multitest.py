@@ -5,6 +5,7 @@ Test for multitest.py
 """
 
 import unittest
+from sys import executable
 from mininet.util import pexpect
 
 class testMultiTest( unittest.TestCase ):
@@ -13,7 +14,7 @@ class testMultiTest( unittest.TestCase ):
 
     def testMultiTest( self ):
         "Verify pingall (0% dropped) and hX-eth0 interface for each host (ifconfig)"
-        p = pexpect.spawn( 'python3 -m mininet.examples.multitest' )
+        p = pexpect.spawn( executable + ' -m mininet.examples.multitest' )
         p.expect( '(\d+)% dropped' )
         dropped = int( p.match.group( 1 ) )
         self.assertEqual( dropped, 0 )

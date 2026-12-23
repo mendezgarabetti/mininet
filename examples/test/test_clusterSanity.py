@@ -5,6 +5,7 @@ A simple sanity check test for cluster edition
 '''
 
 import unittest
+from sys import executable
 from mininet.util import pexpect
 
 class clusterSanityCheck( unittest.TestCase ):
@@ -12,7 +13,7 @@ class clusterSanityCheck( unittest.TestCase ):
     prompt = 'mininet>'
 
     def testClusterPingAll( self ):
-        p = pexpect.spawn( 'python3 -m mininet.examples.clusterSanity' )
+        p = pexpect.spawn( executable + ' -m mininet.examples.clusterSanity' )
         p.expect( self.prompt )
         p.sendline( 'py net.waitConnected()' )
         p.expect( self.prompt )

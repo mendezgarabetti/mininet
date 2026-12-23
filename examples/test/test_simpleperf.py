@@ -5,6 +5,7 @@ Test for simpleperf.py
 """
 
 import unittest
+from sys import executable
 from mininet.util import pexpect
 import sys
 from mininet.log import setLogLevel
@@ -20,7 +21,7 @@ class testSimplePerf( unittest.TestCase ):
         BW = 10
         TOLERANCE = .2
         p = pexpect.spawn(
-            'python3 -m mininet.examples.simpleperf testmode' )
+            executable + ' -m mininet.examples.simpleperf testmode' )
         # Log since this seems to be failing intermittently
         p.logfile = sys.stdout
         # check iperf results

@@ -5,6 +5,7 @@ Tests for controllers.py and controllers2.py
 """
 
 import unittest
+from sys import executable
 from mininet.util import pexpect
 
 class testControllers( unittest.TestCase ):
@@ -13,7 +14,7 @@ class testControllers( unittest.TestCase ):
 
     def connectedTest( self, name, cmap ):
         "Verify that switches are connected to the controller specified by cmap"
-        p = pexpect.spawn( 'python3 -m %s' % name )
+        p = pexpect.spawn( executable + ' -m %s' % name )
         p.expect( self.prompt )
         # but first a simple ping test
         p.sendline( 'pingall' )

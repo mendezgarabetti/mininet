@@ -5,6 +5,7 @@ Test for sshd.py
 """
 
 import unittest
+from sys import executable
 from mininet.util import pexpect
 from mininet.clean import sh
 
@@ -38,7 +39,7 @@ class testSSHD( unittest.TestCase ):
         sh( 'mkdir /tmp/ssh' )
         sh( "ssh-keygen -t rsa -P '' -f /tmp/ssh/test_rsa" )
         sh( 'cat /tmp/ssh/test_rsa.pub >> /tmp/ssh/authorized_keys' )
-        cmd = ( 'python3 -m mininet.examples.sshd -D '
+        cmd = ( executable + ' -m mininet.examples.sshd -D '
                 '-o AuthorizedKeysFile=/tmp/ssh/authorized_keys '
                 '-o StrictModes=no -o UseDNS=no -u0' )
         # run example with custom sshd args
