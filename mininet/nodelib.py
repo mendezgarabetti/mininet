@@ -106,8 +106,9 @@ class NAT( Node ):
             # hopefully this won't disconnect you. (netplan and
             # systemd-networkd ignore this file, and 'netplan apply'
             # can hang when run from Mininet, so leave them alone.)
-            self.cmd( 'systemctl is-active --quiet NetworkManager && '
-                      'systemctl restart NetworkManager' )
+            self.cmd( 'pgrep -x NetworkManager > /dev/null && '
+                      '{ systemctl restart NetworkManager || '
+                      'service network-manager restart; }' )
 
     # pylint: disable=arguments-differ
     def config( self, **params ):
